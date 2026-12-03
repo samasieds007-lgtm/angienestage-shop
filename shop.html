@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+        <title>Shop | ANGIENESTAGE</title>
+        <link rel="stylesheet" href="css/styles.css"/>
+    </head>
+    <body>
+        <!--Navigation-->
+        <header class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" alt="Angienestage logo"/>
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="shop.html" id="nav-all">All</a>
+                <a href="shop.html?category=dresses" id="nav-dresses">Dresses</a>
+                <a href="shop.html?category=diffusers" id="nav-diffusers">Diffusers</a>
+                <a href="index.html#story">Our story</a>
+            </nav>
+            <button class="cart-btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+        </header>
+
+        <!--Product catalog Section (injected by shop.js)-->
+        <section id="shop" class="container">
+            <h2 class="section-title" id="shop-title">All Products</h2>
+            <div class="product-grid" id="product-list"></div>
+        </section>
+
+        <!--Sliding Cart Drawer-->
+        <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+        <aside id="cart-drawer" class="cart-drawer">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items" class="cart-items">
+                <p class="empty-msg">Your cart is currently empty.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button class="btn-primary checkout-btn" onclick="checkout()">Proceed to checkout</button>
+            </div>
+        </aside>
+
+        <!--Footer-->
+        <footer>
+            <p>&copy; 2026 Angienestage. All rights reserved.</p>
+        </footer>
+
+        <script src="js/products.js"></script>
+        <script src="js/cart.js"></script>
+        <script src="js/shop.js"></script>
+    </body>
+</html>

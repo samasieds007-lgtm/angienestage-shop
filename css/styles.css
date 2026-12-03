@@ -1,0 +1,307 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background-color: #0cd2f5;
+    color: #2c2c2c;
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: #5c1d3d;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #47142e;
+}
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.logo img {
+    height: 50px;
+    width: auto;
+    display: block;
+}
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+.navbar nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background-color: #fff0f6;
+    color: #5c1d3d;
+    text-decoration: none;
+    font-weight: 400;
+    border: 1px solid #f5cde0;
+    transition: all 0.25s ease;
+}
+.navbar nav a:hover,
+.navbar nav a.active {
+    background-color: #b84a7c;
+    color: #ffffff;
+    border-color: #b84a7c;
+    transform: translateY(-2px);
+}
+.cart-btn {
+    background-color: #b84a7c;
+    color: #ffffff;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Hero Section */
+.hero {
+    height: auto;
+    background: linear-gradient(135deg, #6e2349 0%, #a84272 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 0 1rem;
+}
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+.hero-content p {
+    font-size: 0.6rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+/* Buttons */
+.btn-primary {
+    display: inline-block;
+    background-color: #b84a7c;
+    color: #ffffff;
+    padding: 0.85rem 1.8rem;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.add-btn {
+    background-color: #b84a7c;
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.btn-primary:hover,
+.add-btn:hover,
+.cart-btn:hover {
+    background-color: #8f335d;
+}
+
+/* Catalog */
+.container {
+    max-width: 100%;
+    margin: 4rem 0;
+    padding: 0 2rem;
+}
+.section-title {
+    text-align: left;
+    font-size: 2rem;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+}
+.see-all {
+    margin-top: 2.5rem;
+    text-align: center;
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+    justify-content: start;
+}
+.product-card {
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 5;
+}
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+.product-info {
+    padding: 1.2rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.product-info h3 {
+    font-size: 1.115rem;
+    margin-bottom: 0.4rem;
+}
+.product-info p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.price {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Our Story */
+.story-section {
+    background-color: #5c1d3d;
+    color: #ffffff;
+    padding: 5rem 5%;
+}
+.story-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    align-items: center;
+}
+.story-image img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 6px;
+    display: block;
+    margin: 0 auto;
+}
+.story-text h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+.story-text p {
+    margin-bottom: 1rem;
+    color: #f5e6ee;
+}
+
+/* Cart Drawer */
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    z-index: 199;
+}
+.cart-overlay.open {
+    display: block;
+}
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 360px;
+    max-width: 90vw;
+    height: 100vh;
+    background: #f5e9f1e1;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s ease;
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
+}
+.cart-drawer.open {
+    right: 0;
+}
+.cart-header {
+    padding: 1.2rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+.cart-items {
+    flex-grow: 1;
+    overflow: auto;
+    padding: 1.2rem;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+.cart-item-info h4 {
+    font-size: 0.95rem;
+}
+.cart-item-controls button {
+    padding: 0.2rem 0.5rem;
+    margin: 0 0.3rem;
+    cursor: pointer;
+}
+.cart-footer {
+    padding: 1.2rem;
+    border-top: 1px solid #eee;
+}
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+}
+.checkout-btn {
+    width: 100%;
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #2c2c2c;
+    color: #ccc;
+    font-size: 0.9rem;
+}
