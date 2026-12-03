@@ -301,6 +301,43 @@ body {
 footer {
     text-align: center;
     padding: 2rem;
+
+    /* Phones and small screens */
+    @media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+        padding: 0.8rem 4%;
+    }
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    .navbar nav a {
+        min-width: 0;
+        padding: 0.4rem 0.9rem;
+        font-size: 0.9rem;
+    }
+    .hero {
+        padding: 2rem 1rem;
+    }
+    .hero-content h1 {
+        font-size: 1.6rem;
+    }
+    .container {
+        padding: 0 1rem;
+    }
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+    .story-section {
+        padding: 3rem 5%;
+    }
+}
     background: #2c2c2c;
     color: #ccc;
     font-size: 0.9rem;
